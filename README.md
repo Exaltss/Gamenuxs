@@ -1,6 +1,20 @@
-# Gamenuxs
+<p align="center">
+  <img src="assets/gamenuxs-mark.png" alt="Logo Gamenuxs" width="112" />
+</p>
 
-Gamenuxs adalah aplikasi desktop Linux untuk menjelajahi katalog game, mengunduh game melalui aria2 atau qBittorrent, lalu mengelolanya di Library.
+<h1 align="center">Gamenuxs</h1>
+
+<p align="center">Aplikasi desktop Linux untuk menjelajahi katalog game, mengunduh melalui aria2 atau qBittorrent, dan mengelola koleksi game.</p>
+
+<p align="center">
+  <a href="https://github.com/Exaltss/Gamenuxs/releases/latest"><img alt="Rilis terbaru" src="https://img.shields.io/github/v/release/Exaltss/Gamenuxs?label=Rilis%20terbaru" /></a>
+  <img alt="Rust 2024" src="https://img.shields.io/badge/Rust-2024-b7410e?logo=rust&logoColor=white" />
+  <img alt="Antarmuka GTK 4" src="https://img.shields.io/badge/UI-GTK%204-4a86cf" />
+  <img alt="Platform Linux" src="https://img.shields.io/badge/Platform-Linux-fcc624?logo=linux&logoColor=black" />
+  <a href="LICENSE"><img alt="Lisensi MIT" src="https://img.shields.io/badge/License-MIT-2da44e" /></a>
+</p>
+
+Paket siap pasang untuk Arch Linux dan CachyOS x86_64 tersedia di [halaman rilis Gamenuxs](https://github.com/Exaltss/Gamenuxs/releases/latest). Untuk distro Linux lain, ikuti panduan build di bawah.
 
 ## Persyaratan
 
@@ -144,21 +158,9 @@ Untuk mengaktifkan Web UI qBittorrent, buka **Tools → Options → Web UI**, ak
 
 Katalog berisi daftar, informasi, dan tautan game; berkas game tidak disertakan. Ukuran game diunduh kemudian melalui mesin unduh yang dipilih.
 
-## Pembaruan katalog
+## Sumber katalog
 
-Gamenuxs memeriksa katalog online saat aplikasi dibuka dan menjadwalkan pemeriksaan ulang setiap 24 jam. Nilai bawaan memeriksa halaman kategori Games 1337x `.la` dan `.to` sampai halaman 150. Game baru dimasukkan ke SQLite lokal berdasarkan hash torrent; judul berbeda dengan hash berbeda tetap menjadi entri terpisah.
-
-Untuk mengubah endpoint atau jumlah halaman, salin contoh konfigurasi. Saat menjalankan dari folder sumber, konfigurasi lokal dapat diletakkan di `.env`:
-
-```sh
-cp .env.example .env
-```
-
-Lalu ubah nilai `GAMENUXS_1337X_ENDPOINTS`, `GAMENUXS_1337X_SCAN_PAGES`, atau `GAMENUXS_1337X_REFRESH_HOURS`. Berkas `.env` hanya untuk konfigurasi lokal dan tidak perlu diunggah ke GitHub. Mirror `.to` dapat menolak permintaan otomatis karena Cloudflare; ketika itu terjadi, Gamenuxs memakai mirror `.la` jika dapat diakses.
-
-Untuk binary yang sudah dipasang, salin contoh tersebut ke `${XDG_CONFIG_HOME:-$HOME/.config}/gamenuxs/.env`.
-
-Informasi game, gambar sampul, tag, dan preview yang ditemukan disimpan di database atau cache lokal agar dapat dipakai kembali. Cache gambar berada di `${XDG_DATA_HOME:-$HOME/.local/share}/gamenuxs/images`. Pengambilan data tambahan dan gambar memerlukan koneksi internet.
+Daftar game Gamenuxs bersumber dari 1337x, termasuk unggahan jhoncena141 dan uploader lainnya. Katalog diperbarui otomatis dan hasilnya disimpan di database lokal.
 
 ## Pengembangan
 
