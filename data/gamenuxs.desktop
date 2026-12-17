@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Gamenuxs
+GenericName=Game Library
+Comment=Jelajahi dan kelola game Linux
+Exec=gamenuxs
+Icon=gamenuxs
+Terminal=false
+Categories=Game;
+StartupNotify=true

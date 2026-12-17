@@ -1,0 +1,43 @@
+# Rust build output and local release packages
+/target/
+/build/
+/dist/
+/out/
+/release/
+*.AppImage
+*.deb
+*.rpm
+/src/main.zip
+
+# Local catalogs, database sidecars, and per-user data
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+# This is the reviewed catalog bundled with Gamenuxs; other SQLite files stay local.
+!assets/gamenuxs-catalog.sqlite
+/local-data/
+/downloads/
+/library.csv
+/settings.json
+
+# Download-engine state and downloaded torrent metadata
+*.aria2
+*.torrent
+
+# Local environment, logs, editor state, and temporary files
+.env
+.env.*
+!.env.example
+*.log
+*.log.*
+*.swp
+*.tmp
+*.bak
+*.orig
+*.rej
+*~
+.cache/
+.idea/
